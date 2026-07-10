@@ -19,8 +19,8 @@ dockermgr update transmission
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/transmission/transmission/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/transmission/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/transmission/transmission/latest/rootfs"
+mkdir -p "/srv/$USER/docker/transmission/rootfs"
 git clone "https://github.com/dockermgr/transmission" "$HOME/.local/share/CasjaysDev/dockermgr/transmission"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/transmission/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=transmission
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/transmission/transmission/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/transmission/transmission/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/transmission/transmission/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/transmission/transmission/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
